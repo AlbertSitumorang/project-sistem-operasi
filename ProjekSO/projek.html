@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SJF & SRTF – Media Pembelajaran Interaktif</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><span class="logo">⏱ SJF</span>
+<a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#simulator">Simulator</a><a href="#hasil">Hasil</a><a href="#kuis">Kuis</a>
+<button id="th" title="Mode gelap / terang">🌙</button></div></nav>
+
+<main class="wrap">
+<!-- BERANDA -->
+<div class="page" id="p-beranda">
+ <div class="hero">
+  <div><span class="tag">Sistem Operasi · Penjadwalan CPU</span>
+   <h1>Shortest Job First (SJF)</h1>
+   <p>Pelajari Non-Preemptive SJF dan Preemptive SJF (SRTF) lewat materi bergambar, simulasi Gantt chart beranimasi, tabel hasil, dan kuis.</p>
+   <a class="btn" href="#simulator">Coba Simulator ▶</a> <a class="btn sec" href="#materi">Mulai Belajar</a></div>
+  <svg viewBox="0 0 520 240" role="img" aria-label="Animasi proses menuju CPU">
+   <circle class="blob" cx="130" cy="70" r="70"/><circle class="blob b2" cx="400" cy="170" r="80"/>
+   <line x1="20" y1="130" x2="340" y2="130" stroke="var(--bd)" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+   <g class="cpu"><rect x="350" y="80" width="120" height="100" rx="16" fill="var(--ac)"/>
+    <g stroke="var(--ac)" stroke-width="5" stroke-linecap="round"><path d="M375 66v14M410 66v14M445 66v14M375 180v14M410 180v14M445 180v14M336 105h14M336 155h14M470 105h14M470 155h14"/></g>
+    <rect x="378" y="108" width="64" height="44" rx="8" fill="var(--card)" opacity=".92"/><text x="410" y="137" text-anchor="middle" font-weight="800" font-size="18" fill="var(--ac)">CPU</text></g>
+   <g font-weight="700" font-size="14" fill="#fff" text-anchor="middle">
+    <g class="blk"><rect x="10" y="108" width="34" height="44" rx="8" fill="hsl(250 62% 55%)"/><text x="27" y="135">P3</text></g>
+    <g class="blk" style="animation-delay:1.2s"><rect x="10" y="108" width="60" height="44" rx="8" fill="hsl(200 70% 45%)"/><text x="40" y="135">P2</text></g>
+    <g class="blk" style="animation-delay:2.5s"><rect x="10" y="108" width="46" height="44" rx="8" fill="hsl(150 55% 40%)"/><text x="33" y="135">P4</text></g>
+    <g class="blk" style="animation-delay:3.7s"><rect x="10" y="108" width="80" height="44" rx="8" fill="hsl(20 80% 52%)"/><text x="50" y="135">P1</text></g></g>
+   <text x="170" y="205" text-anchor="middle" font-size="13" fill="var(--mut)">antrean proses → yang terpendek dilayani dulu</text>
+  </svg>
+ </div>
+ <div class="grid" style="margin-top:22px">
+  <a class="card feat" href="#materi"><span class="ic">📘</span><h3>Materi</h3><p>Konsep, langkah, rumus, dan animasi mini Gantt chart.</p></a>
+  <a class="card feat" href="#simulator"><span class="ic">🎬</span><h3>Simulator</h3><p>Input proses sendiri dan tonton Gantt chart bergerak.</p></a>
+  <a class="card feat" href="#hasil"><span class="ic">📊</span><h3>Hasil</h3><p>Tabel CT, TAT, WT dan perbandingan SJF vs SRTF.</p></a>
+  <a class="card feat" href="#kuis"><span class="ic">🏆</span><h3>Kuis</h3><p>Uji pemahamanmu dan lihat skornya.</p></a>
+ </div>
+</div>
+
+<!-- MATERI -->
+<div class="page" id="p-materi" hidden>
+ <h2>Materi SJF</h2><p class="sub">SJF memilih proses dengan burst time terpendek agar rata-rata waktu tunggu paling kecil.</p>
+ <div class="card"><h3 style="margin-top:0">🛒 Analogi: antrean kasir</h3>
+  <p>Bayangkan kasir yang melayani pelanggan dengan belanjaan paling sedikit lebih dulu. Antrean bergerak cepat, rata-rata orang menunggu lebih singkat. Itulah SJF.</p>
+  <div class="shops"><span>🧑‍🦱🛒<small>1 barang</small></span><span style="animation-delay:.3s">🧑🛒🛒<small>3 barang</small></span><span style="animation-delay:.6s">👩🛒🛒🛒🛒<small>6 barang</small></span><span style="animation-delay:.9s">🧓🛒🛒🛒🛒🛒🛒<small>9 barang</small></span></div></div>
+ <div class="grid" style="margin-top:16px">
+  <div class="card"><span class="tag">Non-Preemptive</span><h3>SJF Biasa</h3>
+   <p>Proses yang sudah berjalan dibiarkan sampai selesai. Pemilihan baru hanya saat CPU kosong.</p>
+   <ol><li>Lihat proses yang sudah tiba (AT ≤ waktu).</li><li>Pilih BT terkecil.</li><li>Jalankan sampai selesai.</li><li>Ulangi.</li></ol>
+   <div class="scroll"><svg class="mg" id="g-np" viewBox="0 0 340 70" style="min-width:340px"></svg></div>
+   <button class="btn sec" onclick="replayMini()">↻ Putar ulang</button></div>
+  <div class="card"><span class="tag">Preemptive</span><h3>SRTF</h3>
+   <p>Tiap satuan waktu dicek ulang. Proses baru dengan sisa waktu lebih kecil akan menginterupsi proses yang berjalan.</p>
+   <ol><li>Tiap detik, lihat proses yang sudah tiba.</li><li>Pilih sisa waktu terkecil.</li><li>Jalankan 1 satuan, kurangi sisanya.</li><li>Ulangi.</li></ol>
+   <div class="scroll"><svg class="mg" id="g-p" viewBox="0 0 340 70" style="min-width:340px"></svg></div>
+   <p style="font-size:13px;color:var(--mut);margin:6px 0 0">Data: P1(0,7) P2(2,4) P3(4,1) P4(5,4) — format (AT,BT)</p></div>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <div class="card"><h3 style="margin-top:0">Rumus</h3><div class="formula">CT = waktu proses selesai<br>TAT = CT − AT<br>WT = TAT − BT<br>ST = waktu pertama mendapat CPU<br>RT = ST − AT</div>
+   <p style="font-size:14px;color:var(--mut)">AT: Arrival · BT: Burst · CT: Completion · TAT: Turnaround · WT: Waiting · ST: Start · RT: Response</p></div>
+  <div class="card"><h3 style="margin-top:0">Kelebihan & Kekurangan</h3>
+   <ul><li><b>+</b> Rata-rata waktu tunggu optimal.</li><li><b>+</b> SRTF responsif untuk proses pendek.</li><li><b>−</b> Proses panjang bisa starvation.</li><li><b>−</b> BT harus diketahui; SRTF punya overhead context switch.</li></ul></div>
+ </div>
+ <p style="text-align:center;margin-top:22px"><a class="btn" href="#simulator">Lanjut ke Simulator ▶</a></p>
+</div>
+
+<!-- SIMULATOR -->
+<div class="page" id="p-simulator" hidden>
+ <h2>Simulator Gantt Chart</h2><p class="sub">Atur data proses, pilih algoritma, lalu putar animasinya.</p>
+ <div class="card">
+  <div class="tabs"><button class="tab mt" data-m="np">Non-Preemptive SJF</button><button class="tab mt" data-m="p">Preemptive SJF (SRTF)</button></div>
+  <div class="scroll"><table id="inp"></table></div>
+  <div class="ctrl"><button class="btn sec" id="add">+ Proses</button><button class="btn sec" id="ex1">Contoh 1</button><button class="btn sec" id="ex2">Contoh 2</button><button class="btn sec" id="rnd">Acak</button></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <div class="status">
+   <div class="st"><small>Waktu</small><b id="s-t">0</b></div>
+   <div class="st"><small>CPU menjalankan</small><b id="s-r">–</b></div>
+   <div class="st"><small>Antrean siap (sisa waktu)</small><div class="q" id="s-q"></div></div>
+  </div>
+  <div class="scroll"><div class="gantt" id="gantt"></div></div>
+  <div class="ctrl"><button class="btn" id="play">▶ Putar</button><button class="btn sec" id="stp">Langkah ▸</button><button class="btn sec" id="rst">↺ Ulang</button><button class="btn sec" id="fin">Selesai ⏭</button>
+   <label>Lambat <input type="range" id="spd" min="1" max="10" value="5"> Cepat</label></div>
+  <b>Catatan langkah</b><div class="log" id="log"></div>
+  <p style="margin-bottom:0"><a class="btn sec" href="#hasil">Lihat Tabel Hasil 📊</a></p>
+ </div>
+</div>
+
+<!-- HASIL -->
+<div class="page" id="p-hasil" hidden>
+ <h2>Tabel Hasil Perhitungan</h2><p class="sub">Dihitung dari data proses di halaman Simulator.</p>
+ <div class="card"><div class="tabs"><button class="tab mt" data-m="np">Non-Preemptive SJF</button><button class="tab mt" data-m="p">Preemptive SJF (SRTF)</button></div>
+  <div class="scroll"><table id="res"></table></div></div>
+ <div class="grid" style="margin-top:16px">
+  <div class="card"><h3 style="margin-top:0">Rincian Perhitungan</h3><div id="detail" style="font-size:14px"></div></div>
+  <div class="card"><h3 style="margin-top:0">Perbandingan Rata-rata</h3><div id="cmp"></div><p id="verdict" style="font-size:14px;color:var(--mut)"></p></div>
+ </div>
+</div>
+
+<!-- KUIS -->
+<div class="page" id="p-kuis" hidden>
+ <h2>Kuis Singkat</h2><p class="sub">Pilih jawaban yang paling tepat.</p>
+ <div class="card"><div class="score" id="score">Skor: 0 / 4</div><div id="quiz"></div><button class="btn sec" id="qreset">↺ Ulangi kuis</button></div>
+</div>
+</main>
+<footer>Media pembelajaran Sistem Operasi · SJF & SRTF</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
